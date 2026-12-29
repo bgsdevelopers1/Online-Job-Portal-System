@@ -20,7 +20,8 @@
                           <label for="user_pass">Password</label>
                           <input type="password" class="form-control" placeholder="Password" name="user_pass" id="user_pass" autocomplete="current-password">
                         </div>
-                        <p class="mb-0" style="font-size:13px;">New here? <a href="<?php echo e(web_root); ?>index.php?q=register">Create an applicant account</a></p>
+                        <p class="mb-1" style="font-size:13px;">New here? <a href="<?php echo e(web_root); ?>index.php?q=register">Create an applicant account</a></p>
+                        <p class="mb-0" style="font-size:13px;">Admin / Employer? <a href="<?php echo e(web_root); ?>admin/login.php">Sign in at Admin Portal</a></p>
                       </form>
                     </div>
                   </div>

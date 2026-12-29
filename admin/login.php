@@ -5,7 +5,7 @@ if (isset($_SESSION['ADMIN_USERID']) && in_array($_SESSION['ADMIN_ROLE'] ?? '', 
     redirect(web_root . 'admin/index.php');
 }
 
-if (isset($_POST['btnLogin'])) {
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = trim((string)($_POST['user_email'] ?? ''));
     $upass = trim((string)($_POST['user_pass'] ?? ''));
 

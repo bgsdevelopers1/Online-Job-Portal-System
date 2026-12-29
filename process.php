@@ -287,6 +287,26 @@ function doLogin(): void
         redirect(web_root . 'applicant/');
     }
 
+    // Also allow Admin / Staff / Employee credentials entered in the site login modal
+    $user = new User();
+    $adminRes = $user->userAuthentication($username, $upass);
+    if ($adminRes === true && in_array($_SESSION['ROLE'] ?? '', ['Administrator', 'Staff', 'Employee'], true)) {
+        $_SESSION['ADMIN_USERID'] = $_SESSION['USERID'];
+        $_SESSION['ADMIN_FULLNAME'] = $_SESSION['FULLNAME'];
+        $_SESSION['ADMIN_USERNAME'] = $_SESSION['USERNAME'];
+        $_SESSION['ADMIN_ROLE'] = $_SESSION['ROLE'];
+        $_SESSION['ADMIN_PICLOCATION'] = $_SESSION['PICLOCATION'];
+        unset($_SESSION['USERID'], $_SESSION['FULLNAME'], $_SESSION['USERNAME'], $_SESSION['ROLE'], $_SESSION['PICLOCATION']);
+
+        message('Logged in as ' . $_SESSION['ADMIN_ROLE'] . '.', 'success');
+        if (is_ajax_request()) {
+            header('Content-Type: application/json; charset=utf-8');
+            echo json_encode(['ok' => true, 'redirect' => web_root . 'admin/index.php']);
+            exit;
+        }
+        redirect(web_root . 'admin/index.php');
+    }
+
     if (is_ajax_request()) {
         header('Content-Type: application/json; charset=utf-8');
         echo json_encode(['ok' => false, 'message' => 'Invalid username or password.']);

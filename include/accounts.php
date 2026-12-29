@@ -44,7 +44,9 @@ class User
             return false;
         }
 
-        session_regenerate_id(true);
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            session_regenerate_id(true);
+        }
         $_SESSION['USERID'] = $user_found->USERID;
         $_SESSION['FULLNAME'] = $user_found->FULLNAME;
         $_SESSION['USERNAME'] = $user_found->USERNAME;

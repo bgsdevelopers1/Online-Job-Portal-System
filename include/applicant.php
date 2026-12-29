@@ -64,7 +64,9 @@ class Applicants
             return false;
         }
 
-        session_regenerate_id(true);
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            session_regenerate_id(true);
+        }
         $_SESSION['APPLICANTID'] = $emp_found->APPLICANTID;
         $_SESSION['USERNAME'] = $emp_found->USERNAME;
         return true;

@@ -66,7 +66,9 @@ class Employee
             return false;
         }
 
-        session_regenerate_id(true);
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            session_regenerate_id(true);
+        }
         $_SESSION['INCID'] = $emp_found->INCID;
         $_SESSION['EMPLOYEEID'] = $emp_found->EMPLOYEEID;
         $_SESSION['EMPUSERNAME'] = $emp_found->EMPUSERNAME;
